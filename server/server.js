@@ -5,6 +5,8 @@ const crypto = require("crypto");
 const WebSocket = require("ws");
 const webpush = require("web-push");
 
+const plannerPush = require("./planner-push");
+
 const HOST = "0.0.0.0";
 const PORT = Number(process.env.PORT || 8000);
 const DATA_FILE = path.join(__dirname, "data", "family.json");
@@ -778,6 +780,8 @@ function serveStatic(
 const server =
     http.createServer(
         async (req, res) => {
+
+            if (req.url.startsWith("/api/madenflow/")) return plannerPush.handle(req, res);
 
             if (
                 req.method ===
